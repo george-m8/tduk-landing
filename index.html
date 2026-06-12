@@ -194,6 +194,7 @@
   <script>
     (function () {
       const containers = document.querySelectorAll('.pin-container');
+      const EDGE_OFFSET = 24; // px the image sits below the viewport while pinned
 
       function layout() {
         containers.forEach((container) => {
@@ -211,11 +212,12 @@
           const sectionRect = section.getBoundingClientRect();
           const imgHeight = img.offsetHeight;
 
-          // Pin to the bottom of the viewport, unless the bottom of the
-          // section (including its padding) is higher (i.e. closer to
-          // the top of the page) — lets the image fill through to the
-          // section's edge instead of stopping at the padding.
-          let top = Math.min(window.innerHeight, sectionRect.bottom) - imgHeight;
+          // Pin a little below the bottom of the viewport (so a brief
+          // rubber-band overscroll doesn't reveal a gap), unless the
+          // bottom of the section (including its padding) is higher
+          // (i.e. closer to the top of the page) — lets the image fill
+          // through to the section's edge instead of stopping at the padding.
+          let top = Math.min(window.innerHeight + EDGE_OFFSET, sectionRect.bottom) - imgHeight;
 
           // Never let the image go above the top of its container.
           top = Math.max(top, containerRect.top);
