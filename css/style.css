@@ -1,0 +1,10 @@
+/* Sizing for the HubSpot meetings embed while it loads and once mounted */
+.meetings-iframe-container {
+  min-height: 650px;
+}
+
+.meetings-iframe-container iframe {
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+}

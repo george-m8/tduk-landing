@@ -1,0 +1,4 @@
+- Brand blue: #65B4C6
+- Accent yellow: #DEE072
+- White: #ffffff
+- Dark grey: #393939
