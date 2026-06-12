@@ -1,2 +1,7 @@
 [build]
   publish = "html"
+
+[[redirects]]
+  from = "/*"
+  to = "/"
+  status = 301
